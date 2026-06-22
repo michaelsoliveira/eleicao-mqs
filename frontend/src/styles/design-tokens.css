@@ -1,0 +1,29 @@
+:root {
+  /* Superfícies */
+  --background: 0 0% 99%;           /* #FCFCFC */
+  --foreground: 222 47% 11%;        /* #0F172A */
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;             /* #F1F5F9 */
+  --muted-foreground: 215 16% 47%;
+
+  /* Primária — destaque principal (voto, ações) */
+  --primary: 221 83% 53%;           /* #2563EB — azul vibrante */
+  --primary-foreground: 0 0% 100%;
+
+  /* Accent — destaque secundário (números, badges) */
+  --accent: 262 83% 58%;            /* #7C3AED — violeta */
+  --accent-foreground: 0 0% 100%;
+
+  /* Semânticas */
+  --success: 142 71% 45%;           /* #22C55E */
+  --warning: 38 92% 50%;            /* #F59E0B */
+  --destructive: 0 84% 60%;         /* #EF4444 */
+
+  /* Bordas e inputs */
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
+
+  --radius: 0.75rem;
+}
