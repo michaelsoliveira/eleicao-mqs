@@ -274,7 +274,7 @@ export function ChapaForm({
             <input
               id="chapa-foto"
               type="file"
-              accept="image/*"
+            accept="image/png,image/jpeg,image/webp"
               onChange={handleSelecionarFoto}
               disabled={!onEnviarFoto}
               className="text-sm text-muted-foreground"

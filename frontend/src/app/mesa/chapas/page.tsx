@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { RequirePapel } from "@/components/auth/require-papel";
 import { ChapaCard } from "@/components/election/chapa-card";
+import { ChapaFotoUpload } from "@/components/election/chapa-foto-upload";
 import { ChapaForm } from "@/components/election/chapa-form";
 import { ChapaModal } from "@/components/election/chapa-modal";
 import { BentoGrid } from "@/components/magic";
@@ -124,6 +125,7 @@ function ChapasContent({ eleicaoId }: { eleicaoId: string }) {
                   <th className="px-4 py-3 font-medium">Número</th>
                   <th className="px-4 py-3 font-medium">Nome</th>
                   <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Foto</th>
                   <th className="px-4 py-3 font-medium">Ações</th>
                 </tr>
               </thead>
@@ -150,6 +152,15 @@ function ChapasContent({ eleicaoId }: { eleicaoId: string }) {
                       <Badge variant={chapa.ativa ? "default" : "outline"}>
                         {chapa.ativa ? "Ativa" : "Inativa"}
                       </Badge>
+                    </td>
+                    <td className="px-4 py-3">
+                      <ChapaFotoUpload
+                        chapa={chapa}
+                        disabled={enviarFotoChapa.isPending}
+                        onEnviar={(arquivo) =>
+                          enviarFotoChapa.mutateAsync({ id: chapa.id, arquivo })
+                        }
+                      />
                     </td>
                     <td className="px-4 py-3">
                       {chapaEditando?.id === chapa.id ? (
@@ -198,7 +209,7 @@ function ChapasContent({ eleicaoId }: { eleicaoId: string }) {
                 {(chapas ?? []).length === 0 && (
                   <tr>
                     <td
-                      colSpan={4}
+                      colSpan={5}
                       className="px-4 py-6 text-center text-muted-foreground"
                     >
                       Nenhuma chapa cadastrada ainda.

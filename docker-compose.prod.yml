@@ -23,6 +23,8 @@ services:
       - .env.prod
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-eleicao_mqs}
+    volumes:
+      - api_static:/app/static
     depends_on:
       db:
         condition: service_healthy
@@ -85,5 +87,6 @@ networks:
 
 volumes:
   db_data:
+  api_static:
   certbot_www:
   certbot_conf:

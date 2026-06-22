@@ -13,7 +13,7 @@ from app.schemas.chapa import ChapaCreate, ChapaUpdate
 MAX_CHAPAS_POR_ELEICAO = 30
 
 EXTENSOES_FOTO_PERMITIDAS = {".png", ".jpg", ".jpeg", ".webp"}
-CONTENT_TYPES_FOTO_PERMITIDOS = {"image/png", "image/jpeg", "image/webp"}
+CONTENT_TYPES_FOTO_PERMITIDOS = {"image/png", "image/jpeg", "image/jpg", "image/webp"}
 FOTOS_SUBDIR = "chapas"
 
 
@@ -107,6 +107,24 @@ def desativar_chapa(db: Session, chapa_id: uuid.UUID) -> Chapa:
     return chapa
 
 
+def _caminho_absoluto_de_foto_url(foto_url: str | None) -> str | None:
+    if not foto_url:
+        return None
+    prefix = f"{settings.STATIC_URL_PATH}/{FOTOS_SUBDIR}/"
+    if not foto_url.startswith(prefix):
+        return None
+    nome_arquivo = foto_url.removeprefix(prefix)
+    if not nome_arquivo or "/" in nome_arquivo or ".." in nome_arquivo:
+        return None
+    return os.path.join(settings.STATIC_DIR, FOTOS_SUBDIR, nome_arquivo)
+
+
+def _remover_foto_anterior(foto_url: str | None) -> None:
+    caminho = _caminho_absoluto_de_foto_url(foto_url)
+    if caminho and os.path.isfile(caminho):
+        os.remove(caminho)
+
+
 def salvar_foto_chapa(
     db: Session,
     chapa_id: uuid.UUID,
@@ -116,12 +134,23 @@ def salvar_foto_chapa(
 ) -> Chapa:
     chapa = _buscar_chapa(db, chapa_id)
 
+    if not conteudo:
+        raise ValidationDomainError("Arquivo de imagem vazio")
+
+    if len(conteudo) > settings.foto_max_bytes:
+        raise ValidationDomainError(f"Imagem muito grande. Máximo: {settings.FOTO_MAX_MB} MB")
+
     extensao = os.path.splitext(nome_arquivo)[1].lower()
-    if extensao not in EXTENSOES_FOTO_PERMITIDAS or content_type not in CONTENT_TYPES_FOTO_PERMITIDOS:
+    if extensao not in EXTENSOES_FOTO_PERMITIDAS:
+        raise ValidationDomainError("Formato de imagem inválido. Use PNG, JPG/JPEG ou WEBP")
+
+    if content_type and content_type not in CONTENT_TYPES_FOTO_PERMITIDOS:
         raise ValidationDomainError("Formato de imagem inválido. Use PNG, JPG/JPEG ou WEBP")
 
     destino_dir = os.path.join(settings.STATIC_DIR, FOTOS_SUBDIR)
     os.makedirs(destino_dir, exist_ok=True)
+
+    _remover_foto_anterior(chapa.foto_url)
 
     nome_arquivo_salvo = f"{chapa.id}{extensao}"
     caminho_absoluto = os.path.join(destino_dir, nome_arquivo_salvo)

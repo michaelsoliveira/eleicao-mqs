@@ -1,6 +1,7 @@
 import { MagicCard } from "@/components/magic";
 import { Badge } from "@/components/ui/badge";
 import { CARGO_LABEL } from "@/components/election/cargo-label";
+import { resolveStaticUrl } from "@/lib/static-url";
 import { cn } from "@/lib/utils";
 import type { Chapa } from "@/types/api";
 
@@ -27,14 +28,15 @@ export function ChapaCard({ chapa, onSelecionar, selecionada }: ChapaCardProps) 
   const corValida = chapa.cor_destaque && COR_HEX_REGEX.test(chapa.cor_destaque);
   const corBorda = corValida ? chapa.cor_destaque! : "hsl(var(--primary))";
   const selecionavel = typeof onSelecionar === "function";
+  const fotoUrl = resolveStaticUrl(chapa.foto_url);
 
   const conteudo = (
     <>
       <div className="flex items-start gap-4">
-        {chapa.foto_url ? (
+        {fotoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={chapa.foto_url}
+            src={fotoUrl}
             alt={`Foto da chapa ${chapa.nome}`}
             className="h-14 w-14 shrink-0 rounded-full object-cover"
           />

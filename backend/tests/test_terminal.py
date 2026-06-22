@@ -182,6 +182,20 @@ def test_upload_foto_chapa_extensao_invalida(client, chapa_ativa, mesa_token, tm
     assert resp.status_code == 400
 
 
+def test_upload_foto_chapa_arquivo_grande(client, chapa_ativa, mesa_token, tmp_path, monkeypatch):
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "STATIC_DIR", str(tmp_path))
+    monkeypatch.setattr(settings, "FOTO_MAX_MB", 1)
+
+    resp = client.post(
+        f"/api/v1/chapas/{chapa_ativa.id}/foto",
+        headers=_headers(mesa_token),
+        files={"arquivo": ("foto.png", b"x" * (1024 * 1024 + 1), "image/png")},
+    )
+    assert resp.status_code == 400
+
+
 def test_upload_foto_chapa_papel_invalido(client, chapa_ativa, eleitor_token):
     resp = client.post(
         f"/api/v1/chapas/{chapa_ativa.id}/foto",

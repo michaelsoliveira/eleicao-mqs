@@ -32,7 +32,7 @@ def seed() -> None:
                     id=uuid.uuid4(),
                     nome="Administrador",
                     email="michaelsoliveira@gmail.com",
-                    senha_hash=hash_senha("secret"),
+                    senha_hash=hash_senha("Mqs@2026"),
                     papel=Papel.ADMIN.value,
                 )
             )

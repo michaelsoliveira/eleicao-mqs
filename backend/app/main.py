@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.core.exceptions import ConflictError, DomainError, ForbiddenError, NotFoundError, UnauthorizedError
 from app.routes import apuracao, auth, chapas, eleicoes, eleitores, terminal, votos
 from app.routes.admin import eleitores as admin_eleitores
+from app.routes.admin import usuarios as admin_usuarios
 
 app = FastAPI(title="Eleição MQS API")
 
@@ -39,6 +40,7 @@ def domain_error_handler(request: Request, exc: DomainError) -> JSONResponse:
 
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(admin_eleitores.router, prefix="/api/v1")
+app.include_router(admin_usuarios.router, prefix="/api/v1")
 app.include_router(chapas.router, prefix="/api/v1")
 app.include_router(votos.router, prefix="/api/v1")
 app.include_router(eleitores.router, prefix="/api/v1")

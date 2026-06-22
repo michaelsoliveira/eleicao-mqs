@@ -13,6 +13,7 @@ interface NavLink {
 
 const NAV_LINKS: NavLink[] = [
   { href: "/admin/eleicoes", label: "Eleições" },
+  { href: "/admin/usuarios", label: "Usuários" },
   { href: "/admin/eleitores", label: "Eleitores" },
   { href: "/mesa/chapas", label: "Chapas (mesa)" },
   { href: "/mesa/apuracao", label: "Apuração (mesa)" },

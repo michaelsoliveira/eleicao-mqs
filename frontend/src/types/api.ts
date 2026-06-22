@@ -155,6 +155,27 @@ export interface EleitorGestao {
 }
 
 /**
+ * Usuários staff (admin / mesa) — portal admin.
+ */
+export type PapelStaff = "ADMIN" | "MESA";
+
+export interface UsuarioStaff {
+  id: string;
+  nome: string;
+  email: string;
+  papel: PapelStaff;
+  ativo: boolean;
+  created_at?: string;
+}
+
+export interface UsuarioStaffCreate {
+  nome: string;
+  email: string;
+  senha: string;
+  papel: PapelStaff;
+}
+
+/**
  * Tipos do "Modo Terminal" de votação (urna física compartilhada, aberta
  * por um membro de ADMIN/MESA e usada por eleitores sem login individual).
  */

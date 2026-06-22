@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3000"
     STATIC_DIR: str = "static"
     STATIC_URL_PATH: str = "/static"
+    FOTO_MAX_MB: int = 2
 
     @computed_field  # type: ignore[prop-decorator]
     @property
@@ -38,6 +39,10 @@ class Settings(BaseSettings):
             f"postgresql+psycopg2://{user}:{password}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
+
+    @property
+    def foto_max_bytes(self) -> int:
+        return self.FOTO_MAX_MB * 1024 * 1024
 
     @property
     def cors_origins_list(self) -> list[str]:
