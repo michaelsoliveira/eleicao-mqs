@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv-headroom/*
+.venv-headroom/.gitkeep
+.venv-headroom/
+
+# Environment
+.env
+.env.local
+.env.prod
+.claude/settings.local.json
+
+# SSL / certbot (volumes Docker; ignorar se montados localmente)
+certbot/conf/*
+!certbot/conf/.gitkeep
+certbot/www/*
+!certbot/www/.gitkeep
+
+# Build
+frontend/.next/
+frontend/out/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Uploads
+backend/static/chapas/*
+!backend/static/chapas/.gitkeep
